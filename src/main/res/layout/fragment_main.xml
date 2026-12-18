@@ -1,44 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:orientation="vertical"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface"
+    android:orientation="vertical"
     android:padding="16dp">
-
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/searchInputLayout"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/search_icons"
-        app:startIconDrawable="@drawable/ic_search"
-        app:endIconMode="clear_text"
         app:endIconDrawable="@drawable/ic_clear"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:endIconMode="clear_text"
         app:layout_constraintEnd_toEndOf="parent"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:startIconDrawable="@drawable/ic_search">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/searchEditText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:imeOptions="actionSearch"
             android:inputType="text"
             android:maxLines="1"
-            app:startIconDrawable="@drawable/ic_search"
-            app:endIconMode="clear_text"
             app:endIconDrawable="@drawable/ic_clear"
-            android:imeOptions="actionSearch" />
+            app:endIconMode="clear_text"
+            app:startIconDrawable="@drawable/ic_search" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
     <FrameLayout
-        android:layout_height="match_parent"
-            android:layout_width="match_parent">
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/iconsRecyclerView"
@@ -46,10 +44,10 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:fadingEdgeLength="24dp"
-            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-            tools:itemCount="8"
-            app:spanCount="4"
             android:requiresFadingEdge="vertical"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="4"
+            tools:itemCount="8"
             tools:listitem="@layout/item_icon" />
 
 
