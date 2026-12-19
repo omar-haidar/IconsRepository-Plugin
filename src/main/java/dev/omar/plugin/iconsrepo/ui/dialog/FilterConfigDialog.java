@@ -3,6 +3,7 @@ package dev.omar.plugin.iconsrepo.ui.dialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.LayoutInflater;
 import android.widget.ArrayAdapter;
 
 import androidx.annotation.NonNull;
@@ -12,11 +13,15 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 
+import org.appdevforall.codeonthego.plugins.base.PluginFragmentHelper;
+
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import dev.omar.plugin.iconsrepo.Main;
 import dev.omar.plugin.iconsrepo.R;
+import dev.omar.plugin.iconsrepo.ui.fragments.PluginFragment;
 
 public class FilterConfigDialog extends BottomSheetDialog {
 
@@ -42,9 +47,6 @@ public class FilterConfigDialog extends BottomSheetDialog {
         void onConfigApplied(@NonNull String library, @NonNull String category, @NonNull String style);
     }
 
-    @FunctionalInterface
-    public interface OnApplyConfiguration extends OnApplyConfigurationListener {
-    }
 
     private OnApplyConfigurationListener applyConfigurationListener;
 
@@ -68,7 +70,8 @@ public class FilterConfigDialog extends BottomSheetDialog {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.dialog_filter_config);
+        LayoutInflater inflater = PluginFragmentHelper.getPluginInflater(Main.PLUGIN_ID,getLayoutInflater());
+        setContentView(inflater.inflate(R.layout.dialog_filter_config,null));
 
         setupViews();
     }
