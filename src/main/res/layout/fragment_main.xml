@@ -26,6 +26,21 @@
 
     </com.google.android.material.textfield.TextInputLayout>
 
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_marginTop="12dp"
+        style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense.ExposedDropdownMenu"
+        android:layout_width="match_parent"
+        app:endIconMode="dropdown_menu"
+        android:layout_height="wrap_content"
+        android:hint="@string/search_icons">
+
+       <androidx.appcompat.widget.AppCompatAutoCompleteTextView
+           android:layout_width="match_parent"
+           android:clickable="true"
+           android:inputType="none"
+           android:layout_height="match_parent"/>
+
+    </com.google.android.material.textfield.TextInputLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
