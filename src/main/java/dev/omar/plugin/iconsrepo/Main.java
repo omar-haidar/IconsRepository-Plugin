@@ -57,7 +57,7 @@ public class Main extends BasePlugin implements DocumentationExtension {
                         R.drawable.ic_category,
                         true,
                         true,
-                        "No description",
+                        "resource",
                         10,
                         IconsRepositoryHelp.TAG_MAIN,
                         () -> {

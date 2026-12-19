@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Widget.TextInputLayout.SearchBox" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="endIconMode">clear_text</item>
+        <item name="startIconDrawable">@drawable/ic_search</item>
+    </style>
+
+    <style name="Widget.TextInputEditText.SearchBox" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:imeOptions">actionSearch</item>
+        <item name="android:inputType">text</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Widget.RecyclerView.GridLayout" parent="">
+        <item name="android:clipToPadding">false</item>
+        <item name="android:fadingEdgeLength">24dp</item>
+        <item name="android:requiresFadingEdge">vertical</item>
+        <item name="layoutManager">androidx.recyclerview.widget.GridLayoutManager</item>
+        <item name="spanCount">4</item>
+    </style>
+
+</resources>

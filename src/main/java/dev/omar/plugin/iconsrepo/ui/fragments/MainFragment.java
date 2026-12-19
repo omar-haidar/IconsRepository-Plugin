@@ -24,6 +24,7 @@ import dev.omar.plugin.iconsrepo.databinding.FragmentMainBinding;
 import dev.omar.plugin.iconsrepo.data.models.IconModel;
 import dev.omar.plugin.iconsrepo.data.repository.IconRepository;
 import dev.omar.plugin.iconsrepo.ui.adapter.IconsAdapter;
+import dev.omar.plugin.iconsrepo.ui.dialog.FilterConfigDialog;
 import dev.omar.plugin.iconsrepo.ui.dialog.IconImportDialogManager;
 import dev.omar.plugin.iconsrepo.ui.viewmodel.MainUiState;
 import dev.omar.plugin.iconsrepo.ui.viewmodel.MainViewModel;
@@ -68,7 +69,10 @@ public class MainFragment extends PluginFragment {
         binding.searchEditText.addTextChangedListener(adapter);
         binding.iconsRecyclerView.setAdapter(adapter);
         binding.searchInputLayout.setStartIconDrawable(R.drawable.ic_search);
-        binding.searchInputLayout.setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT);
+        binding.searchInputLayout.setEndIconMode(TextInputLayout.END_ICON_CUSTOM);
+        binding.searchInputLayout.setEndIconDrawable(R.drawable.ic_filter_alt);
+        binding.searchInputLayout.setEndIconContentDescription("search configuration");
+        binding.searchInputLayout.setEndIconOnClickListener(v -> new FilterConfigDialog(requireContext()).show());
         IconsRepositoryHelp.wireFieldIcons(binding.searchInputLayout, IconsRepositoryHelp.TAG_SEARCH);
     }
 

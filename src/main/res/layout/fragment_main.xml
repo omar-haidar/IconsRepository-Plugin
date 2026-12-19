@@ -10,29 +10,22 @@
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/searchInputLayout"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        style="@style/Widget.TextInputLayout.SearchBox"
         android:layout_width="match_parent"
+        app:endIconDrawable="@drawable/ic_filter_alt"
+        app:endIconMode="custom"
+        app:endIconContentDescription="search configuration"
         android:layout_height="wrap_content"
-        android:hint="@string/search_icons"
-        app:endIconDrawable="@drawable/ic_clear"
-        app:endIconMode="clear_text"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:startIconDrawable="@drawable/ic_search">
+        android:hint="@string/search_icons">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/searchEditText"
+            style="@style/Widget.TextInputEditText.SearchBox"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:imeOptions="actionSearch"
-            android:inputType="text"
-            android:maxLines="1"
-            app:endIconDrawable="@drawable/ic_clear"
-            app:endIconMode="clear_text"
-            app:startIconDrawable="@drawable/ic_search" />
+            android:layout_height="wrap_content" />
 
     </com.google.android.material.textfield.TextInputLayout>
+
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -40,13 +33,9 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/iconsRecyclerView"
+            style="@style/Widget.RecyclerView.GridLayout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:fadingEdgeLength="24dp"
-            android:requiresFadingEdge="vertical"
-            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-            app:spanCount="4"
             tools:itemCount="8"
             tools:listitem="@layout/item_icon" />
 

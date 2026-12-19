@@ -21,10 +21,10 @@
 		android:layout_marginBottom="20dp"
 		app:cardCornerRadius="20dp"
 		app:cardElevation="0dp"
-		app:strokeWidth="1dp"
+		app:strokeWidth="0dp"
 		app:strokeColor="?attr/colorOutlineVariant"
 		app:cardBackgroundColor="?attr/colorSurfaceVariant"
-		style="@style/Widget.Material3.CardView.Outlined">
+		style="@style/Widget.Material3.CardView.Filled">
 
 		<FrameLayout
 			android:layout_width="match_parent"
@@ -52,10 +52,10 @@
 		android:layout_height="wrap_content"
 		android:layout_marginBottom="16dp"
 		android:hint="@string/icon_name"
-		app:startIconDrawable="@drawable/ic_category"
+		app:startIconDrawable="@drawable/ic_edit_square"
 		app:endIconMode="clear_text"
-		app:endIconDrawable="@drawable/ic_clear"
-		style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+		app:endIconDrawable="@drawable/ic_cancel"
+		style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense">
 
 		<com.google.android.material.textfield.TextInputEditText
 			android:id="@+id/inputName"
@@ -82,8 +82,26 @@
 			android:textAppearance="?attr/textAppearanceLabelLarge"
 			android:textColor="?attr/colorOnSurfaceVariant"
 			android:paddingBottom="6dp" />
+		<com.google.android.material.textfield.TextInputLayout
+			style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense.ExposedDropdownMenu"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:hint="Target model"
+			app:endIconMode="dropdown_menu"
+			app:startIconDrawable="@drawable/ic_extension">
+
+			<com.google.android.material.textfield.MaterialAutoCompleteTextView
+				android:id="@+id/searchEditText"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:imeOptions="actionSearch"
+				android:inputType="none"
+				android:maxLines="1" />
+
+		</com.google.android.material.textfield.TextInputLayout>
 
 		<com.google.android.material.card.MaterialCardView
+			android:visibility="gone"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			app:cardCornerRadius="8dp"
@@ -123,8 +141,29 @@
 				android:textAppearance="?attr/textAppearanceLabelLarge"
 				android:textColor="?attr/colorOnSurfaceVariant"
 				android:paddingBottom="6dp" />
+			<com.google.android.material.textfield.TextInputLayout
+				style="@style/Widget.Material3.TextInputLayout.FilledBox.Dense.ExposedDropdownMenu"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:hint="Icon tint"
+				app:endIconMode="custom"
+				app:endIconCheckable="true"
+				app:startIconTint="#FF008DCD"
+				app:endIconDrawable="@drawable/ic_palette"
+				app:startIconDrawable="@drawable/ic_colors">
+
+				<com.google.android.material.textfield.MaterialAutoCompleteTextView
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"
+					android:imeOptions="actionSearch"
+					android:text="#FF008DCD"
+					android:inputType="none"
+					android:maxLines="1" />
+
+			</com.google.android.material.textfield.TextInputLayout>
 
 			<com.google.android.material.card.MaterialCardView
+				android:visibility="gone"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				app:cardCornerRadius="8dp"
