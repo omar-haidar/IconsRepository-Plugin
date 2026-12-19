@@ -35,6 +35,7 @@ public class MainFragment extends PluginFragment {
     private FragmentMainBinding binding;
     private MainViewModel viewModel;
     private IconsAdapter adapter;
+    private FilterConfigDialog filterConfigDialog;
     private IconImportDialogManager dialogManager;
 
     @Override
@@ -60,6 +61,7 @@ public class MainFragment extends PluginFragment {
 
     private void initViewsAndAdapter() {
         dialogManager = new IconImportDialogManager(requireContext(), getLayoutInflater());
+        filterConfigDialog = new FilterConfigDialog(requireContext(), getLayoutInflater());
 
         adapter = new IconsAdapter();
         adapter.setOnItemClickListener((model, itemView, position) -> showImportDialog(model));
@@ -72,7 +74,7 @@ public class MainFragment extends PluginFragment {
         binding.searchInputLayout.setEndIconMode(TextInputLayout.END_ICON_CUSTOM);
         binding.searchInputLayout.setEndIconDrawable(R.drawable.ic_filter_alt);
         binding.searchInputLayout.setEndIconContentDescription("search configuration");
-        binding.searchInputLayout.setEndIconOnClickListener(v -> new FilterConfigDialog(requireContext()).show());
+        binding.searchInputLayout.setEndIconOnClickListener(v -> filterConfigDialog.show());
         IconsRepositoryHelp.wireFieldIcons(binding.searchInputLayout, IconsRepositoryHelp.TAG_SEARCH);
     }
 
